@@ -1,24 +1,44 @@
-.env
-.venv/
-__pycache__/
-node_modules/
-
-cat >> .gitignore <<'EOF'
-
 # Python
+__pycache__/
 *.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+instance/
 *.egg-info/
-.pytest_cache/
-
-# Frontend
 dist/
-.vite/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+build/
+.env
+.env.local
+.env.*.local
 
 # IDE
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
 
 # OS
 .DS_Store
 Thumbs.db
-EOF
+
+# Logs
+*.log
+npm-debug.log*
+
+# Misc
+*.db
+*.sqlite
+*.sqlite3
