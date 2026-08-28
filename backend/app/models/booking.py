@@ -20,11 +20,13 @@ class Booking(db.Model):
     )
 
     # Pickup location
+    pickup_location_name = db.Column(db.String(255), nullable=True)
     pickup_address = db.Column(db.String(255), nullable=False)
     pickup_latitude = db.Column(db.Float, nullable=True)
     pickup_longitude = db.Column(db.Float, nullable=True)
 
     # Destination location
+    destination_location_name = db.Column(db.String(255), nullable=True)
     destination_address = db.Column(db.String(255), nullable=False)
     destination_latitude = db.Column(db.Float, nullable=True)
     destination_longitude = db.Column(db.Float, nullable=True)
@@ -36,6 +38,11 @@ class Booking(db.Model):
 
     # Inventory JSON snapshot
     inventory_summary = db.Column(db.Text, nullable=True)
+
+    # Driver live location
+    driver_latitude = db.Column(db.Float, nullable=True)
+    driver_longitude = db.Column(db.Float, nullable=True)
+    driver_location_updated_at = db.Column(db.DateTime, nullable=True)
 
     created_at = db.Column(
         db.DateTime,
@@ -76,6 +83,9 @@ class Booking(db.Model):
             "estimated_hours": self.estimated_hours,
             "created_at": self.created_at.isoformat(),
             "updated_at": self.updated_at.isoformat(),
+            "driver_latitude": self.driver_latitude,
+            "driver_longitude": self.driver_longitude,
+            "driver_location_updated_at": self.driver_location_updated_at.isoformat() if self.driver_location_updated_at else None,
         }
 
     def __repr__(self):

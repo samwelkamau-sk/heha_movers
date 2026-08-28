@@ -1,9 +1,16 @@
+import os
+
+import requests as http_requests
 from flask import Blueprint, jsonify, request
 
 from app.maps.service import geocode_address, get_route, calculate_distance
 
 
 maps_bp = Blueprint("maps", __name__, url_prefix="/maps")
+
+places_bp = Blueprint("places", __name__, url_prefix="/api/places")
+
+SERPER_PLACES_URL = "https://google.serper.dev/places"
 
 
 @maps_bp.get("/geocode")
@@ -82,3 +89,50 @@ def movers_nearby():
 
     results.sort(key=lambda x: x["distance_km"])
     return jsonify(results)
+
+
+@places_bp.post("/search")
+def search_places():
+    """
+    Location enrichment via Serper.dev Places API.
+    Body: {"query": "moving company near Austin TX"} or {"q": "..."}
+    Returns a normalized list of places with name, address, lat/lng.
+    """
+    data = request.get_json(silent=True) or {}
+    query = (data.get("query") or data.get("q") or "").strip()
+    if not query:
+        return jsonify({"error": "query is required"}), 400
+
+    api_key = os.getenv("SERPER_API_KEY", "")
+    if not api_key:
+        return jsonify({"error": "SERPER_API_KEY is not configured on the server"}), 500
+
+    try:
+        resp = http_requests.post(
+            SERPER_PLACES_URL,
+            headers={
+                "X-API-KEY": api_key,
+                "Content-Type": "application/json",
+            },
+            json={"q": query},
+            timeout=15,
+        )
+        resp.raise_for_status()
+        payload = resp.json()
+    except http_requests.RequestException as e:
+        return jsonify({"error": f"Serper request failed: {e}"}), 502
+
+    places = payload.get("places", [])
+    results = [
+        {
+            "name": p.get("title"),
+            "address": p.get("address"),
+            "latitude": p.get("latitude"),
+            "longitude": p.get("longitude"),
+            "rating": p.get("rating"),
+            "website": p.get("website"),
+            "cid": p.get("cid"),
+        }
+        for p in places
+    ]
+    return jsonify({"query": query, "count": len(results), "places": results})

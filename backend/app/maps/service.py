@@ -4,11 +4,15 @@ import os
 import requests as http_requests
 
 
-ORS_BASE = "https://api.openrouteservice.org"
+NOMINATIM_BASE = "https://nominatim.openstreetmap.org"
+USER_AGENT = "SmartMove/1.0 (contact@smartmove.app)"
 
 
-def _ors_key():
-    return os.getenv("OPENROUTESERVICE_API_KEY", "")
+def _nominatim_headers():
+    return {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -85,12 +89,12 @@ def calculate_distance(
 
 
 # ---------------------------------------------------------------------------
-# Geocoding via OpenRouteService
+# Geocoding via Nominatim (OpenStreetMap)
 # ---------------------------------------------------------------------------
 
 def geocode_address(address: str) -> dict:
     """
-    Geocode a plain-text address using OpenRouteService Pelias geocoding.
+    Geocode a plain-text address using Nominatim (OpenStreetMap).
 
     Returns:
         dict: {"lat": float, "lng": float, "label": str}
@@ -98,39 +102,38 @@ def geocode_address(address: str) -> dict:
     Raises:
         RuntimeError: If the request fails or no results found.
     """
-    key = _ors_key()
-    if not key:
-        raise RuntimeError(
-            "OPENROUTESERVICE_API_KEY is not set. "
-            "Add it to your .env file."
-        )
+    if not address or not address.strip():
+        raise RuntimeError("Address is required")
 
     resp = http_requests.get(
-        f"{ORS_BASE}/geocode/search",
-        params={"api_key": key, "text": address, "size": 1},
-        timeout=5,
+        f"{NOMINATIM_BASE}/search",
+        params={"q": address.strip(), "format": "json", "limit": 1},
+        headers=_nominatim_headers(),
+        timeout=10,
     )
 
     if not resp.ok:
         raise RuntimeError(f"Geocoding failed: {resp.status_code} {resp.text}")
 
-    features = resp.json().get("features", [])
-    if not features:
+    data = resp.json()
+    if not data:
         raise RuntimeError(f"No results found for address: {address}")
 
-    coords = features[0]["geometry"]["coordinates"]  # [lng, lat]
-    label = features[0]["properties"].get("label", address)
-
-    return {"lat": coords[1], "lng": coords[0], "label": label}
+    result = data[0]
+    return {
+        "lat": float(result["lat"]),
+        "lng": float(result["lon"]),
+        "label": result.get("display_name", address),
+    }
 
 
 # ---------------------------------------------------------------------------
-# Routing via OpenRouteService
+# Routing via OSRM (open-source routing engine)
 # ---------------------------------------------------------------------------
 
 def get_route(origin: tuple, destination: tuple) -> dict:
     """
-    Get driving route between two (lat, lng) tuples.
+    Get driving route between two (lat, lng) tuples using OSRM.
 
     Returns:
         dict: {
@@ -142,40 +145,34 @@ def get_route(origin: tuple, destination: tuple) -> dict:
     Raises:
         RuntimeError: If the request fails.
     """
-    key = _ors_key()
-    if not key:
-        # Fallback: straight-line distance only, no polyline
-        dist = calculate_distance(
-            origin[0], origin[1], destination[0], destination[1]
-        )
-        return {
-            "distance_km": dist,
-            "duration_mins": round(dist / 60 * 60, 1),  # rough 60 km/h
-            "polyline": [list(origin), list(destination)],
-        }
+    try:
+        origin_lat = float(origin[0])
+        origin_lng = float(origin[1])
+        dest_lat = float(destination[0])
+        dest_lng = float(destination[1])
+    except (TypeError, ValueError):
+        raise ValueError("Coordinates must be valid numbers")
 
-    # ORS expects [lng, lat]
-    resp = http_requests.post(
-        f"{ORS_BASE}/v2/directions/driving-car/geojson",
-        headers={"Authorization": key, "Content-Type": "application/json"},
-        json={
-            "coordinates": [
-                [origin[1], origin[0]],
-                [destination[1], destination[0]],
-            ]
-        },
-        timeout=10,
+    osrm_url = (
+        f"https://router.project-osrm.org/route/v1/driving/"
+        f"{origin_lng},{origin_lat};{dest_lng},{dest_lat}"
+        f"?overview=full&geometries=geojson"
     )
+
+    resp = http_requests.get(osrm_url, headers=_nominatim_headers(), timeout=10)
 
     if not resp.ok:
         raise RuntimeError(f"Routing failed: {resp.status_code} {resp.text}")
 
-    feature = resp.json()["features"][0]
-    props = feature["properties"]["summary"]
-    coords = feature["geometry"]["coordinates"]  # [[lng, lat], ...]
+    payload = resp.json()
+    if payload.get("code") != "Ok" or not payload.get("routes"):
+        raise RuntimeError("No route found")
+
+    route = payload["routes"][0]
+    coords = route["geometry"]["coordinates"]  # [[lng, lat], ...]
 
     return {
-        "distance_km": round(props["distance"] / 1000, 2),
-        "duration_mins": round(props["duration"] / 60, 1),
-        "polyline": [[c[1], c[0]] for c in coords],  # convert to [lat, lng]
+        "distance_km": round(route["distance"] / 1000, 2),
+        "duration_mins": round(route["duration"] / 60, 1),
+        "polyline": [[c[1], c[0]] for c in coords],
     }

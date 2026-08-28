@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile &amp; Coverage - SmartMove</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#2e3132",
+                      "surface-container-lowest": "#ffffff",
+                      "on-background": "#191c1e",
+                      "outline-variant": "#c5c6ce",
+                      "on-secondary-fixed-variant": "#653e00",
+                      "tertiary-fixed-dim": "#c0c7d6",
+                      "inverse-primary": "#b6c7eb",
+                      "on-error-container": "#93000a",
+                      "primary-fixed": "#d7e2ff",
+                      "outline": "#75777e",
+                      "surface-dim": "#d9dadc",
+                      "on-tertiary-container": "#8b92a1",
+                      "secondary-container": "#fea619",
+                      "tertiary-fixed": "#dce2f3",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb95f",
+                      "primary-container": "#1a2b48",
+                      "surface-variant": "#e1e2e4",
+                      "surface-container-low": "#f3f4f6",
+                      "background": "#f8f9fb",
+                      "surface-bright": "#f8f9fb",
+                      "error-container": "#ffdad6",
+                      "primary-fixed-dim": "#b6c7eb",
+                      "surface-container-highest": "#e1e2e4",
+                      "inverse-on-surface": "#f0f1f3",
+                      "primary": "#031632",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#404754",
+                      "on-secondary-fixed": "#2a1700",
+                      "on-primary-fixed-variant": "#374765",
+                      "on-primary": "#ffffff",
+                      "secondary": "#855300",
+                      "on-surface-variant": "#44474d",
+                      "surface-container-high": "#e7e8ea",
+                      "on-primary-fixed": "#081b38",
+                      "on-tertiary-fixed": "#151c27",
+                      "on-primary-container": "#8293b5",
+                      "tertiary-container": "#242b37",
+                      "surface-container": "#edeef0",
+                      "on-secondary": "#ffffff",
+                      "surface-tint": "#4e5f7e",
+                      "secondary-fixed": "#ffddb8",
+                      "on-surface": "#191c1e",
+                      "on-error": "#ffffff",
+                      "on-secondary-container": "#684000",
+                      "tertiary": "#0f1722",
+                      "surface": "#f8f9fb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "40px",
+                      "xs": "8px",
+                      "gutter": "24px",
+                      "margin-desktop": "48px",
+                      "md": "24px",
+                      "sm": "16px",
+                      "xl": "64px",
+                      "base": "4px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "headline-xl": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-xl": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .card-shadow {
+            box-shadow: 0px 4px 20px rgba(26, 43, 72, 0.05);
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #fea619;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #fea619;
+        }
+        .toggle-checkbox {
+            right: 0;
+            z-index: 1;
+            border-color: #e1e2e4;
+            transition: all 0.3s;
+        }
+        .toggle-label {
+            width: 3rem;
+            height: 1.5rem;
+            background-color: #e1e2e4;
+            border-radius: 9999px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .toggle-label::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 1.25rem;
+            height: 1.25rem;
+            background-color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        .toggle-checkbox:checked + .toggle-label::after {
+            transform: translateX(1.5rem);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col md:flex-row">
+<!-- TopAppBar (Mobile) -->
+<header class="md:hidden flex justify-between items-center w-full px-margin-mobile h-16 bg-surface shadow-sm docked full-width top-0 z-50">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-2xl">local_shipping</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">SmartMove</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A small, circular avatar portrait of a professional corporate administrator in a modern office setting, bright lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmpSLhkmlvd3IewLtCPqovE3Kr4AxPNY5RKluABY4eJ9NEJWkh64NJjFGGeqPvAbcpZ03Zz7zaZWQbrJAZ75mNluo-834PIJXPjyEEym2lUVDFwFqukjjHWS-sB51ffRjAChwkqtglBch_9nAtRBhYhWLVbw9uCCYEvagcNbAXBdwlru35B84V-5T736X8xXU7zxQRgd9nVWGGDCXlUtVtL-wsBinSgmlSZxofR0pu0P1KXwSKIXD7kw"/>
+</div>
+</header>
+<!-- NavigationDrawer (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low py-md z-40 shadow-sm border-r border-surface-variant">
+<div class="px-md mb-lg">
+<h1 class="text-headline-md font-headline-md font-bold text-primary mb-sm">SmartMove</h1>
+<div class="flex items-center gap-sm mt-md">
+<img alt="Admin Avatar" class="w-10 h-10 rounded-full object-cover" data-alt="A small, circular avatar portrait of a professional corporate administrator in a modern office setting, bright lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPVWB5_va3wLJA7u0sjWNwRrw1p3d94jCKILeTLPxYfnsAM29AFCUgF8CuMkQwf2zicOIosTB9wQVwl2WeE37EAReEXqK5cOh0l3BAubzte9KewRobeRoxPbmZzJqliotlr9_cL4hIGWitE9_AU15xML7ny7rG8pVH9LIzhQ0FzIPClyKHqfLowa4rdT-K5eilbCwWmdZCDhE4U-k4O2XFMDYuHUt0b_UNAcg1oWT7F4CaanVB4UYfiQ"/>
+<div>
+<div class="font-headline-md text-primary font-semibold">Admin Console</div>
+<div class="font-label-sm text-on-surface-variant text-xs">Global Oversight</div>
+</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-base">
+<a class="flex items-center gap-sm py-sm text-on-surface-variant pl-5 hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-sm py-sm text-on-surface-variant pl-5 hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+                Job Queue
+            </a>
+<a class="flex items-center gap-sm py-sm text-on-surface-variant pl-5 hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+                Verified Movers
+            </a>
+<a class="flex items-center gap-sm py-sm text-on-surface-variant pl-5 hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+                Fleet Manager
+            </a>
+<a class="flex items-center gap-sm py-sm text-primary font-bold border-l-4 border-secondary-container pl-4 bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+                Settings
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 pt-16 md:pt-0 p-margin-mobile md:p-margin-desktop pb-24 md:pb-margin-desktop">
+<!-- Header -->
+<div class="mb-lg flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+<div>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-primary mb-xs">Profile &amp; Coverage</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Manage your company details, service areas, and pricing.</p>
+</div>
+<div class="flex items-center gap-sm bg-surface-container px-sm py-xs rounded-full">
+<span class="text-label-md font-label-md text-primary">Status: Active</span>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="status-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-secondary-container cursor-pointer" for="status-toggle"></label>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter">
+<!-- Company Profile (Left Column) -->
+<div class="xl:col-span-1 flex flex-col gap-gutter">
+<div class="bg-surface-container-lowest rounded-lg p-md card-shadow border border-surface-variant">
+<div class="flex flex-col items-center text-center">
+<div class="w-32 h-32 rounded-full bg-surface-container-low border-2 border-surface-variant mb-sm overflow-hidden flex items-center justify-center relative group cursor-pointer">
+<img alt="Company Logo Placeholder" class="w-full h-full object-cover" data-alt="A modern, abstract geometric logo representing logistics and movement, featuring clean lines and a deep navy and amber color palette on a white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_EPeLZ_tIuIzbu2CUIelTwoUoUWtUEnibN_fSbMEWMTskWulY8I3OzjUsrHNHcQtSY-eX90kIKP0NV3THVIeULlzz7AAuFW5jme_dQm8lh1gj78QvS-MSLyVVJ-sHghQulYV9gE2htOGqJE-jKNsJ0xF7g2WdXHEajiGeP1VSE3ltbSelSoHtMDIs2dtNQ8IhJVF2f-wzdEfL_NzC53fCsL0aPdrwwZM0yXwvzWkfDYA-j2K_cxonXw"/>
+<div class="absolute inset-0 bg-black/50 hidden group-hover:flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white">photo_camera</span>
+</div>
+</div>
+<h3 class="text-headline-md font-headline-md text-primary">Apex Logistics Group</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-xs">Premium Interstate Movers</p>
+<div class="w-full h-px bg-surface-variant my-md"></div>
+<div class="w-full text-left space-y-sm">
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-base">License Number</label>
+<div class="text-body-md font-body-md text-on-surface">DOT-893021</div>
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-base">Contact Email</label>
+<div class="text-body-md font-body-md text-on-surface">dispatch@apexlogistics.com</div>
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-base">Support Phone</label>
+<div class="text-body-md font-body-md text-on-surface">(800) 555-0198</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Fleet Availability -->
+<div class="bg-surface-container-lowest rounded-lg p-md card-shadow border border-surface-variant">
+<h3 class="text-headline-md font-headline-md text-primary mb-md border-b border-surface-variant pb-sm">Fleet Availability</h3>
+<div class="space-y-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-surface-tint">local_shipping</span>
+<span class="text-body-md font-body-md text-on-surface">Sprinter Van</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="fleet-sprinter" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer" for="fleet-sprinter"></label>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-surface-tint">rv_hookup</span>
+<span class="text-body-md font-body-md text-on-surface">16ft Box Truck</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="fleet-16ft" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer" for="fleet-16ft"></label>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-surface-tint">directions_bus</span>
+<span class="text-body-md font-body-md text-on-surface">26ft Box Truck</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="fleet-26ft" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer" for="fleet-26ft"></label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area (Right Columns) -->
+<div class="xl:col-span-2 flex flex-col gap-gutter">
+<!-- Section 1: Operating Coverage Zones -->
+<div class="bg-surface-container-lowest rounded-lg p-md card-shadow border border-surface-variant">
+<h3 class="text-headline-md font-headline-md text-primary mb-md border-b border-surface-variant pb-sm">Operating Coverage Zones</h3>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-md mb-md">
+<!-- Coverage Map Placeholder -->
+<div class="h-48 bg-surface-container rounded-lg border border-surface-variant overflow-hidden relative">
+<img alt="Coverage Map" class="w-full h-full object-cover" data-alt="A stylized vector map of the southern United States focusing on Texas, Oklahoma, and Louisiana, with highlighted coverage zones in warm amber and deep navy paths connecting major cities on a clean white background." data-location="Texas, Oklahoma, Louisiana" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3VmoGHTSxEqgbdN7pB_cUwV_rqN3c0IB6c_nrSWi6iw1YIX4iI_yfKVMQiFkqYer3wvEOIxxSSNXHeCVNT2xz1YfFgYZhldpuPozXxyrDoiOzMPoWX5zHp_wbo1k0QZirrxeBJ589H-rSvm59MSCVByqkSIVLOJwrB7xNH5Ff_KjvmvK735CHeTE-PKrVZNReNqHQEa6WnIlBd0k195DjEUYz4D7xInjOPAIKgR2hNjeIfvYKereL8g"/>
+<div class="absolute bottom-sm right-sm bg-surface-container-lowest px-sm py-xs rounded-full shadow text-label-sm font-label-sm text-primary flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">my_location</span>
+                                 Interactive Map
+                             </div>
+</div>
+<!-- Zone Toggles -->
+<div class="space-y-sm flex flex-col justify-center">
+<div class="flex items-start justify-between p-sm border border-surface-variant rounded-lg bg-surface hover:bg-surface-container transition-colors">
+<div>
+<div class="text-label-md font-label-md text-primary mb-base">Greater Metropolitan Area</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Local moves within 50 miles</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="zone-local" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer" for="zone-local"></label>
+</div>
+</div>
+<div class="flex items-start justify-between p-sm border border-secondary-container rounded-lg bg-surface hover:bg-surface-container transition-colors shadow-sm">
+<div>
+<div class="text-label-md font-label-md text-primary mb-base">Interstate (TX, OK, LA)</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Regional long-distance hauls</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="zone-interstate" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-secondary-container cursor-pointer" for="zone-interstate"></label>
+</div>
+</div>
+<div class="flex items-start justify-between p-sm border border-surface-variant rounded-lg bg-surface hover:bg-surface-container transition-colors">
+<div>
+<div class="text-label-md font-label-md text-primary mb-base">Storage Facilities</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Climate-controlled vault access</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="zone-storage" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer" for="zone-storage"></label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Base Pricing Rates -->
+<div class="bg-surface-container-lowest rounded-lg p-md card-shadow border border-surface-variant">
+<h3 class="text-headline-md font-headline-md text-primary mb-md border-b border-surface-variant pb-sm">Base Pricing Rates</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="block text-label-md font-label-md text-on-surface" for="hourly-rate">Base Hourly Rate ($)</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="text-on-surface-variant sm:text-sm">$</span>
+</div>
+<input class="block w-full pl-7 pr-12 py-3 border border-outline-variant rounded-lg focus:ring-primary focus:border-primary sm:text-sm text-on-surface font-body-md" id="hourly-rate" name="hourly-rate" placeholder="150" type="number" value="150.00"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+<span class="text-on-surface-variant sm:text-sm">/hr</span>
+</div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Applies to local moves</p>
+</div>
+<div class="space-y-xs">
+<label class="block text-label-md font-label-md text-on-surface" for="distance-surcharge">Distance Surcharge ($/mi)</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="text-on-surface-variant sm:text-sm">$</span>
+</div>
+<input class="block w-full pl-7 pr-12 py-3 border border-outline-variant rounded-lg focus:ring-primary focus:border-primary sm:text-sm text-on-surface font-body-md" id="distance-surcharge" name="distance-surcharge" placeholder="2.50" type="number" value="2.50"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+<span class="text-on-surface-variant sm:text-sm">/mi</span>
+</div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Beyond 50 miles</p>
+</div>
+<div class="space-y-xs md:col-span-2 lg:col-span-1">
+<label class="block text-label-md font-label-md text-on-surface" for="volume-multiplier">Inventory Volume Multiplier</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="text-on-surface-variant sm:text-sm">x</span>
+</div>
+<input class="block w-full pl-7 py-3 border border-outline-variant rounded-lg focus:ring-primary focus:border-primary sm:text-sm text-on-surface font-body-md" id="volume-multiplier" name="volume-multiplier" placeholder="1.2" type="number" value="1.2"/>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Multiplier for complex inventories</p>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="flex justify-end mt-sm">
+<button class="bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container font-label-md text-label-md py-3 px-xl rounded-lg shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary-container">
+                        Save Changes
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface shadow-lg docked full-width rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-full p-2" href="#">
+<span class="material-symbols-outlined">home_work</span>
+<span class="text-label-sm font-label-sm mt-1">Moves</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-full p-2" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-label-sm font-label-sm mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-full p-2" href="#">
+<span class="material-symbols-outlined">request_quote</span>
+<span class="text-label-sm font-label-sm mt-1">Quotes</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:bg-surface-container-highest transition-colors scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-label-sm font-label-sm mt-1">Account</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ReloSmart - Partner Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "on-surface": "#191c1e",
+                            "surface-tint": "#4e5f7e",
+                            "secondary": "#855300",
+                            "primary": "#031632",
+                            "secondary-container": "#fea619",
+                            "on-primary-fixed-variant": "#374765",
+                            "primary-container": "#1a2b48",
+                            "surface-container-lowest": "#ffffff",
+                            "on-secondary": "#ffffff",
+                            "error": "#ba1a1a",
+                            "surface-container-low": "#f3f4f6",
+                            "on-tertiary-container": "#8b92a1",
+                            "background": "#f8f9fb",
+                            "surface-dim": "#d9dadc",
+                            "surface-container": "#edeef0",
+                            "on-primary-fixed": "#081b38",
+                            "on-secondary-fixed-variant": "#653e00",
+                            "inverse-on-surface": "#f0f1f3",
+                            "primary-fixed-dim": "#b6c7eb",
+                            "on-background": "#191c1e",
+                            "inverse-surface": "#2e3132",
+                            "primary-fixed": "#d7e2ff",
+                            "on-secondary-fixed": "#2a1700",
+                            "on-primary": "#ffffff",
+                            "tertiary": "#0f1722",
+                            "on-tertiary-fixed-variant": "#404754",
+                            "error-container": "#ffdad6",
+                            "surface-container-highest": "#e1e2e4",
+                            "on-surface-variant": "#44474d",
+                            "surface-container-high": "#e7e8ea",
+                            "inverse-primary": "#b6c7eb",
+                            "tertiary-fixed": "#dce2f3",
+                            "outline-variant": "#c5c6ce",
+                            "on-error": "#ffffff",
+                            "on-primary-container": "#8293b5",
+                            "on-tertiary": "#ffffff",
+                            "secondary-fixed-dim": "#ffb95f",
+                            "on-tertiary-fixed": "#151c27",
+                            "surface-variant": "#e1e2e4",
+                            "surface": "#f8f9fb",
+                            "secondary-fixed": "#ffddb8",
+                            "tertiary-container": "#242b37",
+                            "tertiary-fixed-dim": "#c0c7d6",
+                            "outline": "#75777e",
+                            "surface-bright": "#f8f9fb",
+                            "on-secondary-container": "#684000",
+                            "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "gutter": "24px",
+                            "lg": "40px",
+                            "sm": "16px",
+                            "xs": "8px",
+                            "margin-desktop": "48px",
+                            "margin-mobile": "16px",
+                            "xl": "64px",
+                            "md": "24px",
+                            "base": "4px"
+                    },
+                    "fontFamily": {
+                            "body-md": ["Inter"],
+                            "headline-xl": ["Inter"],
+                            "body-lg": ["Inter"],
+                            "label-md": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "body-sm": ["Inter"],
+                            "headline-lg-mobile": ["Inter"],
+                            "headline-md": ["Inter"],
+                            "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                            "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); }
+        .ambient-shadow-surface { box-shadow: 0px 4px 20px rgba(26, 43, 72, 0.05); }
+        .ambient-shadow-active { box-shadow: 0px 10px 30px rgba(26, 43, 72, 0.12); }
+        .input-focus-ring:focus-within { border-color: theme('colors.primary'); border-width: 2px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background dark:bg-on-surface z-50">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="local_shipping" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">ReloSmart</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl ambient-shadow-active p-lg md:p-xl border border-surface-container-highest">
+<div class="text-center mb-lg">
+<div class="inline-flex items-center gap-xs bg-surface-container-low px-sm py-xs rounded-full mb-md">
+<span class="material-symbols-outlined text-secondary-container" data-icon="shield_lock" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Secure Partner Login</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Welcome Back</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Access your logistics dashboard to manage your fleet and assignments.</p>
+</div>
+<form class="space-y-md">
+<!-- Fleet ID -->
+<div>
+<label class="block font-label-md text-label-md text-primary mb-xs" for="fleet-id">Fleet ID</label>
+<div class="relative flex items-center bg-background border border-outline-variant rounded-lg overflow-hidden input-focus-ring transition-all duration-200">
+<span class="material-symbols-outlined absolute left-sm text-on-surface-variant" data-icon="badge">badge</span>
+<input class="w-full bg-transparent border-none py-sm pl-[44px] pr-sm font-body-md text-body-md text-on-surface focus:ring-0 placeholder:text-outline" id="fleet-id" placeholder="Enter your Fleet ID" type="text"/>
+</div>
+</div>
+<!-- Employee Email -->
+<div>
+<label class="block font-label-md text-label-md text-primary mb-xs" for="email">Employee Email</label>
+<div class="relative flex items-center bg-background border border-outline-variant rounded-lg overflow-hidden input-focus-ring transition-all duration-200">
+<span class="material-symbols-outlined absolute left-sm text-on-surface-variant" data-icon="mail">mail</span>
+<input class="w-full bg-transparent border-none py-sm pl-[44px] pr-sm font-body-md text-body-md text-on-surface focus:ring-0 placeholder:text-outline" id="email" placeholder="name@fleetcompany.com" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div>
+<label class="block font-label-md text-label-md text-primary mb-xs" for="password">Password</label>
+<div class="relative flex items-center bg-background border border-outline-variant rounded-lg overflow-hidden input-focus-ring transition-all duration-200">
+<span class="material-symbols-outlined absolute left-sm text-on-surface-variant" data-icon="lock">lock</span>
+<input class="w-full bg-transparent border-none py-sm pl-[44px] pr-[44px] font-body-md text-body-md text-on-surface focus:ring-0 placeholder:text-outline" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-sm text-on-surface-variant hover:text-primary transition-colors focus:outline-none" type="button">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+<div class="flex justify-end mt-xs">
+<a class="font-label-sm text-label-sm text-secondary hover:underline" href="#">Forgot password?</a>
+</div>
+</div>
+<!-- Alert / Highlight (Optional context) -->
+<div class="bg-secondary-fixed/20 border border-secondary-container rounded-lg p-sm flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary-container mt-[2px]" data-icon="info">info</span>
+<p class="font-body-sm text-body-sm text-on-secondary-container">Ensure you are connected to the secure partner network before logging in.</p>
+</div>
+<!-- Actions -->
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg hover:bg-primary-container transition-colors shadow-sm hover:shadow-md hover:-translate-y-[1px] transform duration-200 active:scale-95" type="button">
+                    Login to Dashboard
+                </button>
+</form>
+<div class="mt-lg pt-md border-t border-surface-container-highest text-center flex flex-col gap-xs">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Need help? <span class="text-primary font-semibold underline">Partner Support</span></a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Not registered? <span class="text-secondary font-semibold underline">Onboard your fleet</span></a>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container-low dark:bg-tertiary-container border-t border-outline-variant dark:border-tertiary">
+<div class="flex flex-col md:flex-row justify-between items-center gap-md px-margin-mobile md:px-margin-desktop py-xl max-w-7xl mx-auto">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="font-label-md text-label-md font-bold text-primary dark:text-primary-fixed">ReloSmart</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-on-tertiary-container">© 2024 ReloSmart Logistics. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors cursor-pointer" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors cursor-pointer" href="#">Help Center</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors cursor-pointer" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -61,8 +61,11 @@ def register():
     db.session.add(user)
     db.session.commit()
 
+    access_token = create_access_token(identity=str(user.id))
+
     return jsonify({
         "message": "User registered successfully",
+        "access_token": access_token,
         "user": user.to_dict()
     }), 201
 
@@ -102,6 +105,33 @@ def get_current_user():
 
     if user is None:
         return jsonify({"error": "User not found"}), 404
+
+    return jsonify({"user": user.to_dict()}), 200
+
+
+@auth_bp.patch("/me")
+@jwt_required()
+def update_current_user():
+    user_id = get_jwt_identity()
+    user = db.session.get(User, int(user_id))
+
+    if user is None:
+        return jsonify({"error": "User not found"}), 404
+
+    data = request.get_json()
+    if not data:
+        return jsonify({"error": "Request body is required"}), 400
+
+    updatable = ["name", "email", "phone", "avatar_url"]
+    for field in updatable:
+        if field in data:
+            setattr(user, field, data[field])
+
+    try:
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        return jsonify({"error": "Could not update profile. Email may already be in use."}), 400
 
     return jsonify({"user": user.to_dict()}), 200
 

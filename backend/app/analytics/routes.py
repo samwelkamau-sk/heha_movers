@@ -1,13 +1,27 @@
 from datetime import datetime, timedelta
 
 from flask import Blueprint, jsonify
+from flask_jwt_extended import get_jwt_identity, jwt_required
 
 from app.extensions import db
 from app.models.booking import Booking
+from app.models.mover import Mover
 from app.users.model import User
 
 
 analytics_bp = Blueprint("analytics", __name__, url_prefix="/analytics")
+
+
+def get_admin_user():
+    user_id = get_jwt_identity()
+    if not user_id:
+        return None
+
+    user = db.session.get(User, int(user_id))
+    if user is None or user.role != "admin":
+        return None
+
+    return user
 
 
 @analytics_bp.get("/overview")
@@ -118,3 +132,50 @@ def activity():
 
     events.sort(key=lambda e: e["timestamp"], reverse=True)
     return jsonify(events[:20])
+
+
+@analytics_bp.get("/bookings")
+@jwt_required()
+def admin_bookings():
+    """Returns recent bookings for the admin operations table."""
+    if get_admin_user() is None:
+        return jsonify({"error": "Admin access required"}), 403
+
+    bookings = (
+        Booking.query
+        .order_by(Booking.updated_at.desc())
+        .limit(50)
+        .all()
+    )
+
+    client_ids = {booking.client_id for booking in bookings}
+    mover_ids = {booking.mover_id for booking in bookings}
+
+    clients = {}
+    if client_ids:
+        clients = {
+            user.id: user
+            for user in User.query.filter(User.id.in_(client_ids)).all()
+        }
+
+    movers = {}
+    if mover_ids:
+        movers = {
+            mover.id: mover
+            for mover in Mover.query.filter(Mover.id.in_(mover_ids)).all()
+        }
+
+    rows = []
+    for booking in bookings:
+        row = booking.to_dict()
+        client = clients.get(booking.client_id)
+        mover = movers.get(booking.mover_id)
+        row.update({
+            "reference": f"SM-{1000 + booking.id}",
+            "client_name": client.name if client else "Unknown client",
+            "client_email": client.email if client else None,
+            "mover_name": mover.company_name if mover else "Unassigned mover",
+        })
+        rows.append(row)
+
+    return jsonify(rows), 200

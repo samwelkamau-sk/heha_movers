@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dynamic Quote Estimator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "primary": "#031632",
+                  "primary-container": "#1a2b48",
+                  "on-surface-variant": "#44474d",
+                  "surface-container-highest": "#e1e2e4",
+                  "on-tertiary-fixed": "#151c27",
+                  "outline": "#75777e",
+                  "surface-variant": "#e1e2e4",
+                  "outline-variant": "#c5c6ce",
+                  "inverse-primary": "#b6c7eb",
+                  "surface-bright": "#f8f9fb",
+                  "secondary-container": "#fea619",
+                  "tertiary-fixed": "#dce2f3",
+                  "on-background": "#191c1e",
+                  "surface-container-low": "#f3f4f6",
+                  "primary-fixed": "#d7e2ff",
+                  "on-error": "#ffffff",
+                  "on-secondary-fixed-variant": "#653e00",
+                  "on-secondary-container": "#684000",
+                  "on-secondary-fixed": "#2a1700",
+                  "tertiary-container": "#242b37",
+                  "on-secondary": "#ffffff",
+                  "on-surface": "#191c1e",
+                  "on-primary": "#ffffff",
+                  "on-tertiary-fixed-variant": "#404754",
+                  "secondary": "#855300",
+                  "error": "#ba1a1a",
+                  "inverse-surface": "#2e3132",
+                  "on-error-container": "#93000a",
+                  "surface": "#f8f9fb",
+                  "on-primary-fixed": "#081b38",
+                  "surface-container": "#edeef0",
+                  "on-tertiary-container": "#8b92a1",
+                  "tertiary": "#0f1722",
+                  "primary-fixed-dim": "#b6c7eb",
+                  "secondary-fixed": "#ffddb8",
+                  "surface-container-high": "#e7e8ea",
+                  "surface-container-lowest": "#ffffff",
+                  "on-primary-fixed-variant": "#374765",
+                  "on-tertiary": "#ffffff",
+                  "inverse-on-surface": "#f0f1f3",
+                  "background": "#f8f9fb",
+                  "surface-tint": "#4e5f7e",
+                  "on-primary-container": "#8293b5",
+                  "tertiary-fixed-dim": "#c0c7d6",
+                  "error-container": "#ffdad6",
+                  "secondary-fixed-dim": "#ffb95f",
+                  "surface-dim": "#d9dadc"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "xs": "8px",
+                  "md": "24px",
+                  "xl": "64px",
+                  "sm": "16px",
+                  "gutter": "24px",
+                  "margin-mobile": "16px",
+                  "margin-desktop": "48px",
+                  "base": "4px",
+                  "lg": "40px"
+          },
+          "fontFamily": {
+                  "headline-lg-mobile": ["Inter"],
+                  "headline-lg": ["Inter"],
+                  "label-md": ["Inter"],
+                  "body-lg": ["Inter"],
+                  "body-md": ["Inter"],
+                  "body-sm": ["Inter"],
+                  "label-sm": ["Inter"],
+                  "headline-xl": ["Inter"],
+                  "headline-md": ["Inter"]
+          },
+          "fontSize": {
+                  "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                  "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                  "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                  "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                  "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                  "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+          },
+          "boxShadow": {
+            "ambient": "0px 4px 20px rgba(26, 43, 72, 0.05)",
+            "active": "0px 10px 30px rgba(26, 43, 72, 0.12)"
+          }
+        },
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: theme('colors.background');
+      color: theme('colors.on-background');
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen font-body-md text-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar (From JSON) -->
+<header class="bg-surface dark:bg-primary-container shadow-sm flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 fixed top-0 left-0 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">SmartMove</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-surface-container shadow-sm">
+<img alt="User profile photo" class="object-cover w-full h-full" data-alt="A professional headshot of a smiling young adult wearing a smart-casual outfit, brightly lit against a neutral warm gray background, embodying approachability and trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_MObuEOn98As3ea_bWnsT5A_dleSp6ZJfuYsPdGzj2ZcC4-vpr4MD29tREK4BV9ZoPXiI9qNxRzVNB3tXeKT3btFzp8DCT7bIyqDMT-gEINOL4Qu6gL2QTcV68iAAq5IE7VEpjFHdhQXRouaJj4wpPiDguaxO0fp609ep2GjOgWnMMtlAYYhVd3kuYYPWwufTaRO-drmAQ7npqlz3Znp3eWjBhMmMnaDkdXRYjysKIjLTtokqSItH6g"/>
+</div>
+</header>
+<!-- Main Wizard Canvas -->
+<main class="pt-24 pb-xl px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto min-h-screen flex flex-col">
+<!-- Header & Progress -->
+<section class="mb-lg max-w-2xl">
+<h2 class="text-headline-xl font-headline-xl text-primary mb-4">Request a Quote</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-6">Let's build your personalized moving plan. We'll start with the locations and get an idea of your inventory.</p>
+<!-- Progress Bar (12px height for Move Completion as per Style Guidance) -->
+<div class="w-full bg-surface-container-highest rounded-full h-[12px] overflow-hidden flex items-center">
+<div class="bg-secondary-container h-full rounded-full transition-all duration-500 ease-out w-1/2" id="progress-fill"></div>
+</div>
+<div class="flex justify-between items-center mt-2 px-1">
+<span class="text-label-sm font-label-sm text-primary font-semibold tracking-wide uppercase">Locations</span>
+<span class="text-label-sm font-label-sm text-outline font-semibold tracking-wide uppercase">Inventory</span>
+</div>
+</section>
+<!-- Asymmetric Split Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter flex-1 items-start">
+<!-- Left Column: Interactive Wizard Steps (cols 1-8) -->
+<div class="lg:col-span-8 flex flex-col gap-6 relative">
+<!-- STEP 1: Locations (Active initially) -->
+<div class="transition-opacity duration-300 opacity-100 flex flex-col gap-6" id="step-1">
+<div class="bg-surface rounded-xl shadow-ambient border border-surface-variant p-6 md:p-8">
+<h3 class="text-headline-md font-headline-md text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">pin_drop</span>
+              Where are we moving?
+            </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface-variant">Pickup Location</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">my_location</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-bright border border-outline-variant rounded-lg text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" placeholder="Enter pickup address" type="text" value="123 Corporate Ave, New York"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface-variant">Drop-off Location</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">location_on</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-bright border border-outline-variant rounded-lg text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" placeholder="Enter drop-off address" type="text"/>
+</div>
+</div>
+</div>
+<!-- Bento Map View -->
+<div class="w-full h-64 md:h-80 rounded-lg overflow-hidden relative border border-outline-variant shadow-sm group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A highly detailed top-down view of a modern 3D map interface showcasing a route between two urban city locations. The map uses a sleek, light-mode palette with subtle soft grays and stark white roads, accented by vibrant warm amber route lines and drop-pins. The style is pristine, digital, and hyper-legible, resembling a high-end logistics tracking software interface." data-location="New York City" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhxBCMCtJzjUpmQPjzYCHDUjZA5KUKa3PR8LQ6y9ustolWPoIfW7j26-axjF8j6_LryoULft4H3DxKlVaM7D7erw8Q3YvreVSiMCe-HxSFbmWfq2fdTSazFuFtuZNl7ctcXGc5ag6jpQHEE9Em8F3-970yYzRkAc9Hqh9fxBcQ7f0-_jq42f1IdN83HxvXU36N0CGP8czVbVe9IkX23ym6JYdBbQzHVS03BLvL8vjzgpyCOC6qYafCCg')"></div>
+<!-- Map UI Overlay -->
+<div class="absolute bottom-4 right-4 flex gap-2">
+<button class="w-10 h-10 bg-surface rounded-full shadow-active flex items-center justify-center text-primary hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-10 h-10 bg-surface rounded-full shadow-active flex items-center justify-center text-primary hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- STEP 2: Inventory Selection (Hidden initially) -->
+<div class="hidden opacity-0 flex flex-col gap-6" id="step-2">
+<div class="bg-surface rounded-xl shadow-ambient border border-surface-variant p-6 md:p-8">
+<h3 class="text-headline-md font-headline-md text-primary mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+              Select Home Size
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-6">Choose the template that best matches your current living situation. This helps us estimate truck volume.</p>
+<!-- Bento Grid for Inventory Templates -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Template Card 1 -->
+<div class="inventory-card cursor-pointer border border-outline-variant rounded-xl p-5 bg-surface-bright hover:border-primary hover:shadow-active transition-all" data-price="450">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">chair</span>
+</div>
+<div class="radio-indicator w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center transition-colors">
+<div class="inner-dot w-3 h-3 rounded-full bg-transparent transition-colors"></div>
+</div>
+</div>
+<h4 class="text-label-md font-label-md text-primary mb-1">Studio Apartment</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Approx. 400-600 sq ft. Minimal furniture.</p>
+</div>
+<!-- Template Card 2 -->
+<div class="inventory-card cursor-pointer border border-outline-variant rounded-xl p-5 bg-surface-bright hover:border-primary hover:shadow-active transition-all" data-price="750">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">bed</span>
+</div>
+<div class="radio-indicator w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center transition-colors">
+<div class="inner-dot w-3 h-3 rounded-full bg-transparent transition-colors"></div>
+</div>
+</div>
+<h4 class="text-label-md font-label-md text-primary mb-1">1 Bedroom</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Approx. 700-900 sq ft. Standard furnishing.</p>
+</div>
+<!-- Template Card 3 -->
+<div class="inventory-card cursor-pointer border border-outline-variant rounded-xl p-5 bg-surface-bright hover:border-primary hover:shadow-active transition-all" data-price="1250">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">king_bed</span>
+</div>
+<div class="radio-indicator w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center transition-colors">
+<div class="inner-dot w-3 h-3 rounded-full bg-transparent transition-colors"></div>
+</div>
+</div>
+<h4 class="text-label-md font-label-md text-primary mb-1">2 Bedrooms</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Approx. 1000-1200 sq ft. Includes appliances.</p>
+</div>
+<!-- Template Card 4 -->
+<div class="inventory-card cursor-pointer border border-outline-variant rounded-xl p-5 bg-surface-bright hover:border-primary hover:shadow-active transition-all" data-price="1800">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">home_work</span>
+</div>
+<div class="radio-indicator w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center transition-colors">
+<div class="inner-dot w-3 h-3 rounded-full bg-transparent transition-colors"></div>
+</div>
+</div>
+<h4 class="text-label-md font-label-md text-primary mb-1">3+ Bedrooms</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Full house relocation. High volume.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sticky Quote Summary (cols 9-12) -->
+<div class="lg:col-span-4 sticky top-24">
+<!-- Glassmorphism Card Effect via backdrop blur and transparency -->
+<div class="bg-surface/90 backdrop-blur-md rounded-xl border border-surface-variant shadow-ambient p-6 flex flex-col h-full">
+<div class="mb-6 border-b border-surface-container-highest pb-4">
+<h3 class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider mb-2">Estimated Quote</h3>
+<div class="flex items-end gap-2">
+<span class="text-headline-xl font-headline-xl text-primary font-bold tracking-tight" id="price-display">$0</span>
+<span class="text-body-md font-body-md text-on-surface-variant mb-1">/ est. total</span>
+</div>
+<p class="text-label-sm font-label-sm text-secondary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">info</span> Price adjusts based on inventory
+            </p>
+</div>
+<div class="flex flex-col gap-4 mb-8">
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">route</span> Base Distance</span>
+<span class="text-label-md font-label-md text-primary">TBD</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">box</span> Inventory Volume</span>
+<span class="text-label-md font-label-md text-primary" id="volume-display">Not Selected</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">verified_user</span> Insurance</span>
+<span class="text-label-md font-label-md text-primary">Standard Included</span>
+</div>
+</div>
+<!-- Action Button - High Visibility -->
+<div class="mt-auto pt-4">
+<button class="w-full bg-secondary-container text-on-secondary-container text-label-md font-label-md font-bold py-4 px-6 rounded-lg shadow-sm hover:shadow-active hover:bg-[#ffb95f] hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2 group" id="primary-action-btn">
+              Continue to Inventory
+              <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="w-full mt-3 bg-transparent border border-primary text-primary text-label-md font-label-md py-3 px-6 rounded-lg hover:bg-surface-container-low transition-colors hidden" id="back-btn">
+              Back to Locations
+            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let currentStep = 1;
+      let basePrice = 250; // Base rate for distance
+      let selectedInventoryPrice = 0;
+
+      const step1 = document.getElementById('step-1');
+      const step2 = document.getElementById('step-2');
+      const progressBar = document.getElementById('progress-fill');
+      const actionBtn = document.getElementById('primary-action-btn');
+      const backBtn = document.getElementById('back-btn');
+      const priceDisplay = document.getElementById('price-display');
+      const volumeDisplay = document.getElementById('volume-display');
+      
+      const inventoryCards = document.querySelectorAll('.inventory-card');
+
+      function updatePrice() {
+        if (currentStep === 1) {
+          priceDisplay.innerText = "TBD";
+        } else {
+          const total = basePrice + selectedInventoryPrice;
+          const maxEstimate = total + 250;
+          priceDisplay.innerText = `$${total.toLocaleString()} - $${maxEstimate.toLocaleString()}`;
+        }
+      }
+
+      actionBtn.addEventListener('click', () => {
+        if (currentStep === 1) {
+          // Move to step 2
+          currentStep = 2;
+          
+          // UI Transitions
+          step1.classList.add('opacity-0');
+          setTimeout(() => {
+            step1.classList.add('hidden');
+            step2.classList.remove('hidden');
+            
+            // Allow display block to render before animating opacity
+            requestAnimationFrame(() => {
+              step2.classList.remove('opacity-0');
+              step2.classList.add('opacity-100');
+            });
+          }, 300);
+
+          progressBar.style.width = '100%';
+          actionBtn.innerHTML = `Request Final Quote <span class="material-symbols-outlined">check_circle</span>`;
+          backBtn.classList.remove('hidden');
+          updatePrice();
+        } else {
+          // Final Submit
+          actionBtn.innerHTML = `<span class="material-symbols-outlined animate-spin">refresh</span> Processing...`;
+          setTimeout(() => {
+            alert("Quote Request Submitted Successfully!");
+            actionBtn.innerHTML = `Request Final Quote <span class="material-symbols-outlined">check_circle</span>`;
+          }, 1000);
+        }
+      });
+
+      backBtn.addEventListener('click', () => {
+        currentStep = 1;
+        
+        step2.classList.remove('opacity-100');
+        step2.classList.add('opacity-0');
+        setTimeout(() => {
+          step2.classList.add('hidden');
+          step1.classList.remove('hidden');
+          
+          requestAnimationFrame(() => {
+            step1.classList.remove('opacity-0');
+            step1.classList.add('opacity-100');
+          });
+        }, 300);
+
+        progressBar.style.width = '50%';
+        actionBtn.innerHTML = `Continue to Inventory <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>`;
+        backBtn.classList.add('hidden');
+        priceDisplay.innerText = "TBD";
+      });
+
+      inventoryCards.forEach(card => {
+        card.addEventListener('click', () => {
+          // Reset all
+          inventoryCards.forEach(c => {
+            c.classList.remove('border-primary', 'ring-1', 'ring-primary', 'bg-surface');
+            const indicator = c.querySelector('.radio-indicator');
+            indicator.classList.remove('border-primary');
+            indicator.querySelector('.inner-dot').classList.remove('bg-primary');
+          });
+
+          // Set active
+          card.classList.add('border-primary', 'ring-1', 'ring-primary', 'bg-surface');
+          const activeIndicator = card.querySelector('.radio-indicator');
+          activeIndicator.classList.add('border-primary');
+          activeIndicator.querySelector('.inner-dot').classList.add('bg-primary');
+
+          // Update Data
+          selectedInventoryPrice = parseInt(card.getAttribute('data-price'));
+          volumeDisplay.innerText = card.querySelector('h4').innerText;
+          updatePrice();
+        });
+      });
+    });
+  </script>
+</body></html>

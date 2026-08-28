@@ -522,6 +522,224 @@ def seed_demo_users(app):
         db.session.commit()
         print("✅  Seeded demo users (client@demo.com, mover@demo.com, admin@demo.com — password: password123)")
 
+        # Link the demo mover account to the first active mover company
+        mover_user = User.query.filter_by(email="mover@demo.com").first()
+        if mover_user and not mover_user.mover_id:
+            apex = Mover.query.filter_by(license_number="DOT-893021").first()
+            if apex:
+                mover_user.mover_id = apex.id
+                db.session.commit()
+                print(f"✅  Linked mover@demo.com to {apex.company_name}")
+
+        # Create additional mover demo accounts for a few different companies
+        extra_mover_accounts = [
+            {"email": "empire.movers@demo.com", "name": "Empire Staff", "license": "DOT-741209"},
+            {"email": "bayarea.movers@demo.com", "name": "Bay Area Staff", "license": "DOT-558834"},
+            {"email": "windycity.movers@demo.com", "name": "Windy City Staff", "license": "DOT-329017"},
+            {"email": "lonestar.movers@demo.com", "name": "Lone Star Staff", "license": "DOT-682450"},
+            {"email": "pacific.movers@demo.com", "name": "Pacific Coast Staff", "license": "DOT-915733"},
+        ]
+        for account in extra_mover_accounts:
+            if User.query.filter_by(email=account["email"]).first():
+                continue
+            mover = Mover.query.filter_by(license_number=account["license"]).first()
+            if not mover:
+                continue
+            u = User(name=account["name"], email=account["email"], role="mover", mover_id=mover.id)
+            u.set_password("password123")
+            db.session.add(u)
+            db.session.commit()
+            print(f"✅  Created mover account {account['email']} linked to {mover.company_name}")
+
+
+def seed_demo_bookings(app):
+    """Create a demo booking for the client account and link the
+    demo mover account to a real mover company so the job board,
+    inventory and tracking screens have live data to render."""
+    from datetime import date, timedelta
+    from app.models.booking import Booking
+    from app.models.inventory import InventoryItem
+
+    with app.app_context():
+        client = User.query.filter_by(email="client@demo.com").first()
+        mover_user = User.query.filter_by(email="mover@demo.com").first()
+        apex = Mover.query.filter_by(license_number="DOT-893021").first()
+
+        if not client or not apex:
+            return
+
+        # Link the demo mover account to Apex Logistics Group (id 1)
+        if mover_user and mover_user.mover_id != apex.id:
+            mover_user.mover_id = apex.id
+            db.session.commit()
+
+        if Booking.query.filter_by(client_id=client.id).first():
+            print("✅  Demo booking already present — skipping.")
+            return
+
+        tomorrow = date.today() + timedelta(days=1)
+
+        bookings = [
+            Booking(
+                client_id=client.id, mover_id=apex.id,
+                moving_date=tomorrow, status="pending",
+                pickup_address="442 Willow Creek Rd, Austin, TX 78704",
+                pickup_latitude=30.3044, pickup_longitude=-97.7200,
+                destination_address="8800 Tech Blvd, Austin, TX 78759",
+                destination_latitude=30.4073, destination_longitude=-97.7299,
+                quote_total=1250.00, distance_km=18.4, estimated_hours=4.0,
+            ),
+            Booking(
+                client_id=client.id, mover_id=apex.id,
+                moving_date=date.today(), status="in_progress",
+                pickup_address="123 Corporate Ave, New York, NY 10001",
+                pickup_latitude=40.7128, pickup_longitude=-74.0060,
+                destination_address="55 Hudson Yards, New York, NY 10001",
+                destination_latitude=40.7520, destination_longitude=-74.0020,
+                quote_total=980.00, distance_km=6.2, estimated_hours=3.5,
+            ),
+            Booking(
+                client_id=client.id, mover_id=apex.id,
+                moving_date=date.today() - timedelta(days=3), status="completed",
+                pickup_address="8800 Tech Blvd, Austin, TX 78759",
+                destination_address="442 Willow Creek Rd, Austin, TX 78704",
+                quote_total=1100.00, distance_km=18.4, estimated_hours=4.0,
+            ),
+        ]
+        db.session.add_all(bookings)
+        db.session.commit()
+
+        # Seed inventory for the in-progress booking so the checklist renders
+        inventory = [
+            InventoryItem(booking_id=bookings[1].id, room="Living Room", item_name="Sofa (3-Seater)", quantity=1, is_packed=True),
+            InventoryItem(booking_id=bookings[1].id, room="Living Room", item_name="Coffee Table", quantity=1, is_packed=True),
+            InventoryItem(booking_id=bookings[1].id, room="Living Room", item_name="TV & Media Console", quantity=1, is_packed=False),
+            InventoryItem(booking_id=bookings[1].id, room="Kitchen", item_name="Dining Table", quantity=1, is_packed=True),
+            InventoryItem(booking_id=bookings[1].id, room="Kitchen", item_name="Pots & Pans (2 Boxes)", quantity=2, is_packed=True),
+            InventoryItem(booking_id=bookings[1].id, room="Kitchen", item_name="Fragile Dishware (3 Boxes)", quantity=3, is_packed=False),
+            InventoryItem(booking_id=bookings[1].id, room="Master Bedroom", item_name="Queen Bed Frame", quantity=1, is_packed=False),
+            InventoryItem(booking_id=bookings[1].id, room="Master Bedroom", item_name="Clothing (5 Wardrobe Boxes)", quantity=5, is_packed=False),
+        ]
+        db.session.add_all(inventory)
+        db.session.commit()
+        print(f"✅  Seeded {len(bookings)} demo bookings + inventory for client@demo.com.")
+
+
+def seed_demo_messages(app):
+    """Seed realistic conversation threads for the demo bookings."""
+    from datetime import datetime, timedelta
+    from app.models.message import Message
+
+    with app.app_context():
+        client = User.query.filter_by(email="client@demo.com").first()
+        mover_user = User.query.filter_by(email="mover@demo.com").first()
+        if not client or not mover_user:
+            return
+
+        bookings = Booking.query.filter_by(client_id=client.id).all()
+        if not bookings:
+            return
+
+        threads = [
+            {
+                "booking_id": bookings[0].id,
+                "messages": [
+                    {
+                        "sender_id": client.id,
+                        "body": "Hi, I'm interested in booking a move for next week. Is the pending slot still open?",
+                        "created_at": datetime.utcnow() - timedelta(hours=5),
+                        "read_at": datetime.utcnow() - timedelta(hours=4, minutes=50),
+                    },
+                    {
+                        "sender_id": mover_user.id,
+                        "body": "Hi Alice! Yes, we have availability for that date. Could you confirm the exact pickup and destination addresses?",
+                        "created_at": datetime.utcnow() - timedelta(hours=4, minutes=45),
+                        "read_at": datetime.utcnow() - timedelta(hours=4, minutes=30),
+                    },
+                    {
+                        "sender_id": client.id,
+                        "body": "Pickup is 442 Willow Creek Rd and we're moving to 8800 Tech Blvd.",
+                        "created_at": datetime.utcnow() - timedelta(hours=4, minutes=20),
+                        "read_at": None,
+                    },
+                ],
+            },
+            {
+                "booking_id": bookings[1].id,
+                "messages": [
+                    {
+                        "sender_id": client.id,
+                        "body": "The crew just arrived. Should I be home to let them in?",
+                        "created_at": datetime.utcnow() - timedelta(hours=2),
+                        "read_at": datetime.utcnow() - timedelta(hours=1, minutes=55),
+                    },
+                    {
+                        "sender_id": mover_user.id,
+                        "body": "Yes, please meet us at the lobby. We'll need access to the elevator for about 45 minutes.",
+                        "created_at": datetime.utcnow() - timedelta(hours=1, minutes=50),
+                        "read_at": datetime.utcnow() - timedelta(hours=1, minutes=45),
+                    },
+                    {
+                        "sender_id": client.id,
+                        "body": "On my way down now.",
+                        "created_at": datetime.utcnow() - timedelta(hours=1, minutes=40),
+                        "read_at": datetime.utcnow() - timedelta(hours=1, minutes=35),
+                    },
+                    {
+                        "sender_id": mover_user.id,
+                        "body": "Great, we're unloading the truck now. I'll send you a photo update once the living room items are placed.",
+                        "created_at": datetime.utcnow() - timedelta(minutes=20),
+                        "read_at": None,
+                    },
+                ],
+            },
+            {
+                "booking_id": bookings[2].id,
+                "messages": [
+                    {
+                        "sender_id": client.id,
+                        "body": "Can you leave the boxes in the garage instead of the kitchen?",
+                        "created_at": datetime.utcnow() - timedelta(days=3, hours=2),
+                        "read_at": datetime.utcnow() - timedelta(days=3, hours=1, minutes=50),
+                    },
+                    {
+                        "sender_id": mover_user.id,
+                        "body": "Sure, we'll stage everything in the garage. Let me know if the new place needs any furniture reassembly.",
+                        "created_at": datetime.utcnow() - timedelta(days=3, hours=1, minutes=40),
+                        "read_at": datetime.utcnow() - timedelta(days=3, hours=1, minutes=30),
+                    },
+                    {
+                        "sender_id": client.id,
+                        "body": "That would be great — the bed frame needs to be put back together.",
+                        "created_at": datetime.utcnow() - timedelta(days=3, hours=1, minutes=20),
+                        "read_at": datetime.utcnow() - timedelta(days=3, hours=1, minutes=10),
+                    },
+                    {
+                        "sender_id": mover_user.id,
+                        "body": "Done. The bed frame and dining table are both reassembled. Let us know if you need anything else!",
+                        "created_at": datetime.utcnow() - timedelta(days=2, hours=4),
+                        "read_at": datetime.utcnow() - timedelta(days=2, hours=3, minutes=50),
+                    },
+                ],
+            },
+        ]
+
+        created = 0
+        for thread in threads:
+            if Message.query.filter_by(booking_id=thread["booking_id"]).first():
+                continue
+            for msg in thread["messages"]:
+                db.session.add(Message(
+                    booking_id=thread["booking_id"],
+                    sender_id=msg["sender_id"],
+                    body=msg["body"],
+                    created_at=msg["created_at"],
+                    read_at=msg["read_at"],
+                ))
+                created += 1
+        db.session.commit()
+        print(f"✅  Seeded {created} demo messages across {len(threads)} conversations.")
+
 
 def seed_all():
     app = create_app()
@@ -529,6 +747,8 @@ def seed_all():
         db.create_all()
     seed_movers(app)
     seed_demo_users(app)
+    seed_demo_bookings(app)
+    seed_demo_messages(app)
     print("✅  Seed complete!")
 
 

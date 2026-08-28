@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartMove - Inventory Checklist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#031632",
+                        "primary-container": "#1a2b48",
+                        "on-surface-variant": "#44474d",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-tertiary-fixed": "#151c27",
+                        "outline": "#75777e",
+                        "surface-variant": "#e1e2e4",
+                        "outline-variant": "#c5c6ce",
+                        "inverse-primary": "#b6c7eb",
+                        "surface-bright": "#f8f9fb",
+                        "secondary-container": "#fea619",
+                        "tertiary-fixed": "#dce2f3",
+                        "on-background": "#191c1e",
+                        "surface-container-low": "#f3f4f6",
+                        "primary-fixed": "#d7e2ff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-secondary-container": "#684000",
+                        "on-secondary-fixed": "#2a1700",
+                        "tertiary-container": "#242b37",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#404754",
+                        "secondary": "#855300",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2e3132",
+                        "on-error-container": "#93000a",
+                        "surface": "#f8f9fb",
+                        "on-primary-fixed": "#081b38",
+                        "surface-container": "#edeef0",
+                        "on-tertiary-container": "#8b92a1",
+                        "tertiary": "#0f1722",
+                        "primary-fixed-dim": "#b6c7eb",
+                        "secondary-fixed": "#ffddb8",
+                        "surface-container-high": "#e7e8ea",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#374765",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f3",
+                        "background": "#f8f9fb",
+                        "surface-tint": "#4e5f7e",
+                        "on-primary-container": "#8293b5",
+                        "tertiary-fixed-dim": "#c0c7d6",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "surface-dim": "#d9dadc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "md": "24px",
+                        "xl": "64px",
+                        "sm": "16px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "base": "4px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .custom-checkbox {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #75777e;
+            border-radius: 4px;
+            display: inline-grid;
+            place-content: center;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+
+        .custom-checkbox::before {
+            content: "";
+            width: 14px;
+            height: 14px;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em white;
+            background-color: white;
+            transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+
+        .custom-checkbox:checked {
+            background-color: #031632;
+            border-color: #031632;
+        }
+
+        .custom-checkbox:checked::before {
+            transform: scale(1);
+        }
+
+        .item-row.checked .item-name {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .item-row.checked {
+            background-color: #f3f4f6;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pt-16 pb-[72px] md:pb-0">
+<!-- TopAppBar (Hidden on mobile via BottomNavBar mandate, but we use it as main nav on desktop) -->
+<header class="hidden md:flex justify-between items-center w-full px-margin-desktop h-16 bg-surface shadow-sm fixed full-width top-0 z-50">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="text-headline-md font-headline-md font-bold text-primary">SmartMove</span>
+</div>
+<nav class="flex gap-md">
+<a class="text-on-surface-variant font-label-md text-label-md hover:opacity-80 transition-opacity flex items-center gap-2" href="#">
+<span class="material-symbols-outlined">home_work</span> Moves
+            </a>
+<a class="text-primary font-label-md text-label-md flex flex-col items-center" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span> Inventory
+                </div>
+<div class="h-1 w-full bg-secondary-container mt-1 rounded-t-full"></div>
+</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:opacity-80 transition-opacity flex items-center gap-2" href="#">
+<span class="material-symbols-outlined">request_quote</span> Quotes
+            </a>
+</nav>
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a person, well lit, neutral background, suitable for a corporate profile picture in a modern web application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNIPSlcKcLIAJLO_WNHHnoicw-aYfVfHHdZI3j8eBoX84hpDt6m2heVeCpK2GNwYBCe3O7qzMlZEcka-e4KTVUOmqs41cG6-b03uc7dPiusSyMnBz4CM4574mLO0xlvwj_SqRunWbqsa6HjDkAGMk9HDvm9My1fd0Ux0djzKWjXXiIyNbScdjYxsKIfSS-rXs6kJO24wUYsJlRYgTyP4TQQIpXUzEktj0-fiUaLRp8OMVIwqQAlC487w"/>
+</div>
+</header>
+<!-- Mobile Top Header -->
+<header class="md:hidden flex justify-between items-center w-full px-margin-mobile h-16 bg-surface shadow-sm fixed top-0 z-50">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="text-headline-md font-headline-md font-bold text-primary">SmartMove</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a person, well lit, neutral background, suitable for a corporate profile picture in a modern web application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQcs-AfmWwOtWjELBbxKfgGo982Jkgn_YFr3op-MqAMJuG9_LIESRWyaXZjHnnyiuILAg9TV5uegb6KiF_QEGvjams4XjeJwh-yWaqyJdjoawmP4IxPEtX0kViaWdrOJJx_7oXKlfBSH-B9c6Ti3koZQELb-3F47_a4_t6IQ8zV3F8_73Cu3cbx7bKpP-FDcIonyU5yYf6xQCaMeao91e0WOdrJtQe0o-KVzms1oaamF9SJhE3WTB4jw"/>
+</div>
+</header>
+<main class="flex-grow flex flex-col max-w-[1280px] w-full mx-auto px-margin-mobile md:px-margin-desktop py-lg gap-lg mt-16 md:mt-0">
+<!-- Page Header -->
+<section class="flex flex-col gap-base">
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-primary">Inventory Checklist</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Track your packing progress room by room.</p>
+</section>
+<!-- Bento Grid Layout for Rooms -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Room Card: Living Room -->
+<div class="bg-surface rounded-xl shadow-[0px_4px_20px_rgba(26,43,72,0.05)] border border-[#E5E7EB] flex flex-col overflow-hidden">
+<div class="p-sm md:p-md border-b border-surface-container-highest flex flex-col gap-sm">
+<div class="flex justify-between items-center">
+<h2 class="text-headline-md font-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">weekend</span> Living Room
+                        </h2>
+<span class="text-label-md font-label-md text-on-surface-variant">2/4 Packed</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full transition-all duration-500 w-1/2"></div>
+</div>
+</div>
+<div class="flex flex-col flex-grow bg-surface-container-lowest">
+<!-- Checklist Items -->
+<label class="item-row flex items-center p-sm md:px-md md:py-sm gap-sm border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer checked">
+<input checked="" class="custom-checkbox" type="checkbox"/>
+<span class="item-name text-body-md font-body-md text-on-surface flex-grow">Sofa (3-Seater)</span>
+</label>
+<label class="item-row flex items-center p-sm md:px-md md:py-sm gap-sm border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer checked">
+<input checked="" class="custom-checkbox" type="checkbox"/>
+<span class="item-name text-body-md font-body-md text-on-surface flex-grow">Coffee Table</span>
+</label>
+<label class="item-row flex items-center p-sm md:px-md md:py-sm gap-sm border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="item-name text-body-md font-body-md text-on-surface flex-grow">TV &amp; Media Console</span>
+</label>
+<label class="item-row flex items-center p-sm md:px-md md:py-sm gap-sm border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="item-name text-body-md font-body-md text-on-surface flex-grow">Books &amp; Decor (3 Boxes)</span>
+</label>
+</div>
+<div class="p-sm bg-surface-container-lowest border-t border-surface-container-highest">
+<button class="w-full flex justify-center items-center gap-2 py-2 px-4 rounded-lg bg-transparent border border-primary text-primary font-label-md text-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">add</span> Add Item
+                    </button>
+</div>
+</div>
+<!-- Room Card: Kitchen -->
+<div class="bg-surface rounded-xl shadow-[0px_4px_20px_rgba(26,43,72,0.05)] border border-[#E5E7EB] flex flex-col overflow-hidden">
+<div class="p-sm md:p-md border-b border-surface-container-highest flex flex-col gap-sm">
+<div class="flex justify-between items-center">
+<h2 class="text-headline-md font-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">kitchen</span> Kitchen
+                        </h2>
+<span class="text-label-md font-label-md text-on-surface-variant">4/5 Packed</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full transition-all duration-500 w-4/5"></div>
+</div>
+</div>
+<div class="flex flex-col flex-grow bg-surface-container-lowest">
+<!-- Checklist Items -->
+<label class="item-row flex items-center p-sm md:px-md md:py-sm gap-sm border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer checked">
+<input checked="" class="custom-checkbox" type="checkbox"/>
+<span class="item-name text-body-md font-body-md text-on-surface flex-grow">Dining Table</span>
+</label>
+<label class="item-row flex items-center p-sm md:px-md md:py-sm gap-sm border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer checked">
+<input checked="" class="custom-checkbox" type="checkbox"/>
+<span class="item-name text-body-md font-body-md text-on-surface flex-grow">Dining Chairs (x4)</span>
+</label>
+<label class="item-row flex items-center p-sm md:px-md md:py-sm gap-sm border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer checked">
+<input checked="" class="custom-checkbox" type="checkbox"/>
+<span class="item-name text-body-md font-body-md text-on-surface flex-grow">Pots &amp; Pans (2 Boxes)</span>
+</label>
+<label class="item-row flex items-center p-sm md:px-md md:py-sm gap-sm border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer checked">
+<input checked="" class="custom-checkbox" type="checkbox"/>
+<span class="item-name text-body-md font-body-md text-on-surface flex-grow">Silverware &amp; Utensils</span>
+</label>
+<label class="item-row flex items-center p-sm md:px-md md:py-sm gap-sm border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="item-name text-body-md font-body-md text-on-surface flex-grow">Fragile Dishware (3 Boxes)</span>
+</label>
+</div>
+<div class="p-sm bg-surface-container-lowest border-t border-surface-container-highest">
+<button class="w-full flex justify-center items-center gap-2 py-2 px-4 rounded-lg bg-transparent border border-primary text-primary font-label-md text-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">add</span> Add Item
+                    </button>
+</div>
+</div>
+<!-- Room Card: Bedroom -->
+<div class="bg-surface rounded-xl shadow-[0px_4px_20px_rgba(26,43,72,0.05)] border border-[#E5E7EB] flex flex-col overflow-hidden">
+<div class="p-sm md:p-md border-b border-surface-container-highest flex flex-col gap-sm">
+<div class="flex justify-between items-center">
+<h2 class="text-headline-md font-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">bed</span> Master Bedroom
+                        </h2>
+<span class="text-label-md font-label-md text-on-surface-variant">0/3 Packed</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full transition-all duration-500 w-0"></div>
+</div>
+</div>
+<div class="flex flex-col flex-grow bg-surface-container-lowest">
+<!-- Checklist Items -->
+<label class="item-row flex items-center p-sm md:px-md md:py-sm gap-sm border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="item-name text-body-md font-body-md text-on-surface flex-grow">Queen Bed Frame</span>
+</label>
+<label class="item-row flex items-center p-sm md:px-md md:py-sm gap-sm border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="item-name text-body-md font-body-md text-on-surface flex-grow">Mattress (in bag)</span>
+</label>
+<label class="item-row flex items-center p-sm md:px-md md:py-sm gap-sm border-b border-surface-container hover:bg-surface-container-low transition-colors cursor-pointer">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="item-name text-body-md font-body-md text-on-surface flex-grow">Clothing (5 Wardrobe Boxes)</span>
+</label>
+</div>
+<div class="p-sm bg-surface-container-lowest border-t border-surface-container-highest">
+<button class="w-full flex justify-center items-center gap-2 py-2 px-4 rounded-lg bg-transparent border border-primary text-primary font-label-md text-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">add</span> Add Item
+                    </button>
+</div>
+</div>
+</section>
+<!-- Global Actions -->
+<div class="flex justify-end mt-md">
+<button class="flex items-center gap-2 bg-secondary-container text-on-secondary-container font-label-md text-label-md py-3 px-6 rounded-full shadow-[0px_10px_30px_rgba(26,43,72,0.12)] hover:-translate-y-1 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory</span> Finalize Inventory
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-lg p-2" href="#">
+<span class="material-symbols-outlined">home_work</span>
+<span class="text-label-sm font-label-sm mt-1">Moves</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-label-sm font-label-sm mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-lg p-2" href="#">
+<span class="material-symbols-outlined">request_quote</span>
+<span class="text-label-sm font-label-sm mt-1">Quotes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-lg p-2" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm mt-1">Account</span>
+</a>
+</nav>
+<script>
+        // Simple script to toggle checked class on rows for visual styling
+        document.querySelectorAll('.custom-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const row = this.closest('.item-row');
+                if (this.checked) {
+                    row.classList.add('checked');
+                } else {
+                    row.classList.remove('checked');
+                }
+            });
+        });
+    </script>
+</body></html>
