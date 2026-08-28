@@ -40,7 +40,7 @@ def create_app(config_class=None):
     app.url_map.strict_slashes = False
 
     db.init_app(app)
-    migrate.init_app(app, db)
+    migrate.init_app(app, db, directory=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'migrations')))
     bcrypt.init_app(app)
     jwt.init_app(app)
 

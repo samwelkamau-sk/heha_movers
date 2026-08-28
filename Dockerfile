@@ -29,7 +29,8 @@ RUN pip install --no-cache-dir \
     flask-bcrypt \
     flask-jwt-extended \
     gunicorn \
-    flask-limiter
+    flask-limiter \
+    requests
 
 # Copy backend application code
 COPY backend/ ./backend/
@@ -38,7 +39,10 @@ COPY backend/ ./backend/
 RUN chmod +x ./backend/entrypoint.sh
 
 # Copy built frontend from frontend-builder stage
-COPY --from=frontend-builder /app/frontend/dist/ ./backend/static/
+COPY --from=frontend-builder /app/frontend/dist/ ./frontend/dist/
+
+# Set Python path so 'from app import create_app' resolves correctly
+ENV PYTHONPATH=/app/backend
 
 # Create logs directory
 RUN mkdir -p /app/logs

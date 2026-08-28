@@ -4,7 +4,6 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-flask = "*"
 flask-sqlalchemy = "*"
 flask-migrate = "*"
 flask-cors = "*"
@@ -14,6 +13,8 @@ flask-bcrypt = "*"
 flask-jwt-extended = "*"
 gunicorn = "*"
 flask-limiter = "*"
+requests = "*"
+flask = "*"
 
 [dev-packages]
 
