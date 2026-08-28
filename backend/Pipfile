@@ -11,10 +11,10 @@ python-dotenv = "*"
 psycopg2-binary = "*"
 flask-bcrypt = "*"
 flask-jwt-extended = "*"
-gunicorn = "*"
 flask-limiter = "*"
 requests = "*"
 flask = "*"
+gunicorn = "*"
 
 [dev-packages]
 
