@@ -11,12 +11,12 @@ python-dotenv = "*"
 psycopg2-binary = "*"
 flask-bcrypt = "*"
 flask-jwt-extended = "*"
+gunicorn = "*"
 flask-limiter = "*"
 requests = "*"
 flask = "*"
-gunicorn = "*"
 
 [dev-packages]
 
 [requires]
-python_version = "3.13"
+python_version = "3.14"
